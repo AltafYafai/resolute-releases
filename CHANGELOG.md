@@ -1,0 +1,25 @@
+# Changelog
+
+All notable releases of **Resolute** are documented here and published on [GitHub Releases](https://github.com/AltafYafai/resolute-releases/releases).
+
+## v1.0.4
+- Pointed the built-in `AppUpdater` to the public `AltafYafai/resolute-releases` repository so in-app update checks and APK downloads work without authentication.
+- Added a **Refresh (`↻`)** button in `TerminalTopBar` and `⋯ → Refresh Terminal`, plus automatic WebView `onRenderProcessGone` crash recovery.
+- Debounced terminal `fit()` timers past the ~300ms Android IME animation (`360ms` / `380ms`) to prevent mid-animation PTY resize storms.
+- Detached `TerminalController` immediately on Back navigation and suppressed PTY resizes while overlays (`Session Log`, `Control Keys`, `Copy`, `URLs`) are open.
+- Skipped `rows`-only PTY `SIGWINCH` on soft keyboard toggle for normal-screen sessions (preventing Ink/`agy` from erasing its active output and input box), while keeping alternate-screen TUIs (`opencode`, `vim`) synced.
+- Displayed real GPU usage alongside CPU usage in the foreground service notification.
+
+## v1.0.3
+- Fixed terminal scroll follow (`followBottom`), resize nudge (`forceRedraw`), UTF-8/newline-safe history truncation, and overlay focus restoration.
+- Fixed `Session Log` overlay header so the **Close** button stays visible.
+- Fixed terminal resize after keyboard dismissal.
+
+## v1.0.2
+- Fixed `HomeScreen` status bar overlap and terminal reattach redraw.
+
+## v1.0.1
+- Fixed concurrency/UI bugs and added the GitHub self-updater (`AppUpdater`).
+
+## v1.0.0
+- Initial release of Resolute (Ubuntu 26.04.1 LTS, `proot`, `libptybridge.so`, `xterm.js 5.5`, OpenCode, Antigravity CLI, 5 themes, and customizable control keys).
