@@ -2,6 +2,10 @@
 
 All notable releases of **Resolute** are documented here and published on [GitHub Releases](https://github.com/AltafYafai/resolute-releases/releases).
 
+## v1.0.5
+- First-run Linux setup now installs the latest **OpenCode** (v2.4.5+) and **Antigravity CLI** (v1.5.25+) directly instead of pinning an older version.
+- Emits `RESOLUTE_OPENCODE_VERSION` and `RESOLUTE_ANTIGRAVITY_VERSION` immediately during initial setup so the UI displays the actual installed versions right away.
+
 ## v1.0.4
 - Pointed the built-in `AppUpdater` to the public `AltafYafai/resolute-releases` repository so in-app update checks and APK downloads work without authentication.
 - Added a **Refresh (`↻`)** button in `TerminalTopBar` and `⋯ → Refresh Terminal`, plus automatic WebView `onRenderProcessGone` crash recovery.
