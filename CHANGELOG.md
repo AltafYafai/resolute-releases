@@ -2,6 +2,10 @@
 
 All notable releases of **Resolute** are documented here and published on [GitHub Releases](https://github.com/AltafYafai/resolute-releases/releases).
 
+## v1.0.7
+- Redesigned the app icon: the terminal-prompt glyph was replaced by a geometric raccoon mark (after Ubuntu 26.04 "Resolute Raccoon"), with a matching monochrome themed icon and notification icon.
+- Smoother touch scrolling in TUIs (OpenCode, Antigravity, vim, less): wheel steps are coalesced to at most 4 per animation frame (one line per 0.75 cell of finger travel), and the WebView layout is read once per frame instead of on every touch event.
+
 ## v1.0.6
 - Hardened the terminal WebView: xterm.js assets are served through `WebViewAssetLoader` from an https origin, filesystem/content access is disabled, and the JavaScript bridge was trimmed to the minimum surface.
 - Enabled **R8 minification and resource shrinking** for release builds (much smaller APK), and added a `lintRelease` gate to CI.
