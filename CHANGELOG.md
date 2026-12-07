@@ -2,6 +2,13 @@
 
 All notable releases of **Resolute** are documented here and published on [GitHub Releases](https://github.com/AltafYafai/resolute-releases/releases).
 
+## v1.0.6
+- Hardened the terminal WebView: xterm.js assets are served through `WebViewAssetLoader` from an https origin, filesystem/content access is disabled, and the JavaScript bridge was trimmed to the minimum surface.
+- Enabled **R8 minification and resource shrinking** for release builds (much smaller APK), and added a `lintRelease` gate to CI.
+- Added a Gradle version catalog (`gradle/libs.versions.toml`) and moved app version metadata into `gradle.properties`.
+- Split the largest source files into focused units: `LinuxRuntime` → `BackupManager`, `AttachmentStore`, `TerminalHistory`; `TerminalScreen` into 6 files; `HomeScreen` components into `HomeComponents.kt`.
+- Added unit tests for terminal history truncation, attachment helpers, key-layout JSON round-trips, shortcut persistence, setup-script quoting, and release JSON parsing.
+
 ## v1.0.5
 - First-run Linux setup now installs the latest **OpenCode** (v2.4.5+) and **Antigravity CLI** (v1.5.25+) directly instead of pinning an older version.
 - Emits `RESOLUTE_OPENCODE_VERSION` and `RESOLUTE_ANTIGRAVITY_VERSION` immediately during initial setup so the UI displays the actual installed versions right away.
