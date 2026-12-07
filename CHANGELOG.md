@@ -2,6 +2,11 @@
 
 All notable releases of **Resolute** are documented here and published on [GitHub Releases](https://github.com/AltafYafai/resolute-releases/releases).
 
+## v1.0.12
+- New app icon: a shell-prompt chevron with a solid block cursor, plus a matching mono-chrome themed icon and status-bar notification icon.
+- Touch scrolling in TUIs (OpenCode, Antigravity, vim, less) now moves at the same speed as the normal scrollback path, with wheel events coalesced per frame and a shorter inertial fling.
+- Fixed the copy overlay opening repeatedly during slow scrolls: long-press now requires the finger to stay within 8 px of its starting point for the whole gesture.
+
 ## v1.0.7
 - Redesigned the app icon: the terminal-prompt glyph was replaced by a geometric raccoon mark (after Ubuntu 26.04 "Resolute Raccoon"), with a matching monochrome themed icon and notification icon.
 - Smoother touch scrolling in TUIs (OpenCode, Antigravity, vim, less): wheel steps are coalesced to at most 4 per animation frame (one line per 0.75 cell of finger travel), and the WebView layout is read once per frame instead of on every touch event.
