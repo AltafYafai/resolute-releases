@@ -31,7 +31,7 @@ No Termux, no VM, no cloud required — one APK, one local Linux environment, pe
 - Navigating back to Home preserves running sessions and replays buffered output on reattach.
 - **STOP** individual sessions or **EXIT** all sessions cleanly from Home.
 
-### 3. xterm.js 5.5 + Native Android IME Input
+### 3. xterm.js 6.0 + Native Android IME Input
 - Native `TerminalInputView` (`InputConnection`) decoupled from WebView textarea for reliable Gboard / hardware keyboard input.
 - Smooth fling touch scrolling (including mouse-tracking TUIs).
 - Long-press anywhere in the terminal to select/copy text, or tap **URLS** to open detected links (e.g., OAuth login URLs).

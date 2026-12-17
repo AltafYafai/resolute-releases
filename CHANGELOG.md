@@ -2,6 +2,12 @@
 
 All notable releases of **Resolute** are documented here and published on [GitHub Releases](https://github.com/AltafYafai/resolute-releases/releases).
 
+## v1.0.14
+- OpenCode/TUI touch scrolling now matches the terminal's scrollback feel: mouse-tracking TUIs use 0.90 cell per wheel notch (0.30 for non-mouse alternate-screen TUIs), inertial fling uses the same 0.965 decay as scrollback, and wheel events remain coalesced per frame.
+- Fixed the copy dialog opening accidentally while scrolling: long-press is now detected natively in `TerminalHostView` (650 ms, cancelled by finger movement, extra touches, scroll start, or an interrupted fling).
+- Upgraded bundled xterm.js from 5.5 to 6.0.0 with matching `@xterm/addon-fit` 0.11.0 and `@xterm/addon-web-links` 0.12.0, adding synchronized output mode (`2026`) support for cleaner OpenCode/OpenTUI multi-line rendering.
+- Fixed garbled, overlapping terminal text in OpenCode caused by ALSA errors from attention sounds: the guest rootfs now gets `/etc/alsa/conf.d/99-resolute-null.conf`, routing the default PCM to a null sink so libasound stays silent.
+
 ## v1.0.12
 - New app icon: a shell-prompt chevron with a solid block cursor, plus a matching mono-chrome themed icon and status-bar notification icon.
 - Touch scrolling in TUIs (OpenCode, Antigravity, vim, less) now moves at the same speed as the normal scrollback path, with wheel events coalesced per frame and a shorter inertial fling.
